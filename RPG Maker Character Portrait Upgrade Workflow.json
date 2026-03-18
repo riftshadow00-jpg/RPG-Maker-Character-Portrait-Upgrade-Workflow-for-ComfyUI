@@ -1,0 +1,2880 @@
+{
+  "id": "37820804-0a19-45f2-9bfb-ea883d6acad2",
+  "revision": 0,
+  "last_node_id": 169,
+  "last_link_id": 209,
+  "nodes": [
+    {
+      "id": 131,
+      "type": "PreviewImage",
+      "pos": [
+        -1389.9934337675181,
+        -188.12981003041386
+      ],
+      "size": [
+        526.8203443499998,
+        248.15374939999992
+      ],
+      "flags": {},
+      "order": 22,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 205
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "PreviewImage",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.7"
+        }
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 138,
+      "type": "Image Saver",
+      "pos": [
+        3049.268384646671,
+        -671.3910143972388
+      ],
+      "size": [
+        400,
+        762
+      ],
+      "flags": {},
+      "order": 51,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 184
+        },
+        {
+          "name": "filename",
+          "type": "STRING",
+          "widget": {
+            "name": "filename"
+          },
+          "link": 209
+        },
+        {
+          "name": "width",
+          "shape": 7,
+          "type": "INT",
+          "widget": {
+            "name": "width"
+          },
+          "link": 60
+        },
+        {
+          "name": "height",
+          "shape": 7,
+          "type": "INT",
+          "widget": {
+            "name": "height"
+          },
+          "link": 61
+        }
+      ],
+      "outputs": [
+        {
+          "name": "hashes",
+          "type": "STRING",
+          "links": null
+        },
+        {
+          "name": "a1111_params",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "Image Saver",
+        "ue_properties": {
+          "widget_ue_connectable": {
+            "filename": true,
+            "path": false
+          },
+          "input_ue_unconnectable": {},
+          "version": "7.7"
+        }
+      },
+      "widgets_values": [
+        "%time_%basemodelname_%seed",
+        "F:/AI/koboldcpp/ComfyUI/output/pictures",
+        "png",
+        20,
+        7,
+        "",
+        "",
+        "normal",
+        "unknown",
+        "unknown",
+        0,
+        512,
+        512,
+        true,
+        100,
+        false,
+        0,
+        1,
+        0,
+        "%Y-%m-%d-%H%M%S",
+        false,
+        false,
+        "",
+        false,
+        false,
+        false,
+        ""
+      ]
+    },
+    {
+      "id": 104,
+      "type": "CheckpointLoaderSimple",
+      "pos": [
+        -1501.6291909830588,
+        506.4420086271609
+      ],
+      "size": [
+        280,
+        100
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "slot_index": 0,
+          "links": [
+            5,
+            122
+          ]
+        },
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "slot_index": 1,
+          "links": [
+            6
+          ]
+        },
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "slot_index": 2,
+          "links": [
+            4,
+            27,
+            28,
+            33
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CheckpointLoaderSimple",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.7",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "anitoonPonyXL_v50.safetensors"
+      ]
+    },
+    {
+      "id": 146,
+      "type": "IPAdapterModelLoader",
+      "pos": [
+        -1211.2453035489527,
+        505.9512890698084
+      ],
+      "size": [
+        370.11268291690817,
+        100.30952670893146
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IPADAPTER",
+          "type": "IPADAPTER",
+          "links": [
+            120
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "IPAdapterModelLoader",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.7"
+        }
+      },
+      "widgets_values": [
+        "ip-adapter-plus_sdxl_vit-h.safetensors"
+      ]
+    },
+    {
+      "id": 148,
+      "type": "IPAdapterUnifiedLoader",
+      "pos": [
+        -1276.045603866692,
+        111.39633543081342
+      ],
+      "size": [
+        270,
+        78
+      ],
+      "flags": {},
+      "order": 21,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 122
+        },
+        {
+          "name": "ipadapter",
+          "shape": 7,
+          "type": "IPADAPTER",
+          "link": 120
+        }
+      ],
+      "outputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "links": [
+            123
+          ]
+        },
+        {
+          "name": "ipadapter",
+          "type": "IPADAPTER",
+          "links": [
+            121
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "IPAdapterUnifiedLoader",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.7"
+        }
+      },
+      "widgets_values": [
+        "PLUS (high strength)"
+      ]
+    },
+    {
+      "id": 142,
+      "type": "IPAdapter",
+      "pos": [
+        -998.6868982793928,
+        110.73186118278986
+      ],
+      "size": [
+        270,
+        190
+      ],
+      "flags": {},
+      "order": 26,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 123
+        },
+        {
+          "name": "ipadapter",
+          "type": "IPADAPTER",
+          "link": 121
+        },
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 102
+        },
+        {
+          "name": "attn_mask",
+          "shape": 7,
+          "type": "MASK",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            104
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "IPAdapter",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.7"
+        }
+      },
+      "widgets_values": [
+        0.35,
+        0,
+        0.65,
+        "standard"
+      ]
+    },
+    {
+      "id": 135,
+      "type": "GetImageSize",
+      "pos": [
+        -865.4029314309458,
+        -540.7181246618312
+      ],
+      "size": [
+        140,
+        124
+      ],
+      "flags": {},
+      "order": 24,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 207
+        }
+      ],
+      "outputs": [
+        {
+          "name": "width",
+          "type": "INT",
+          "links": [
+            56
+          ]
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "links": [
+            57
+          ]
+        },
+        {
+          "name": "batch_size",
+          "type": "INT",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "GetImageSize",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.7"
+        }
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 102,
+      "type": "ImageScaleBy",
+      "pos": [
+        -718.1094324907218,
+        -532.1451406613919
+      ],
+      "size": [
+        270,
+        82
+      ],
+      "flags": {},
+      "order": 23,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 206
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            3,
+            17,
+            18,
+            79,
+            88
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImageScaleBy",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.7"
+        }
+      },
+      "widgets_values": [
+        "lanczos",
+        3
+      ]
+    },
+    {
+      "id": 103,
+      "type": "VAEEncode",
+      "pos": [
+        -439.11126265982284,
+        -509.2836290697925
+      ],
+      "size": [
+        140,
+        46
+      ],
+      "flags": {},
+      "order": 27,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "pixels",
+          "type": "IMAGE",
+          "link": 3
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 4
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            31
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAEEncode",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.7"
+        }
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 139,
+      "type": "CXH_JoyTag",
+      "pos": [
+        -71.52685182156117,
+        -261.78887774416967
+      ],
+      "size": [
+        400,
+        200
+      ],
+      "flags": {},
+      "order": 31,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 88
+        }
+      ],
+      "outputs": [
+        {
+          "name": "tags",
+          "type": "STRING",
+          "links": [
+            131
+          ]
+        },
+        {
+          "name": "count",
+          "type": "INT",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CXH_JoyTag",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.7"
+        }
+      },
+      "widgets_values": [
+        0.3,
+        "blush, sweat, expressive_face, fantasy_skin, colored_skin, ",
+        "simple_background, photoshop_(medium), meme, pixel_art"
+      ]
+    },
+    {
+      "id": 109,
+      "type": "Florence2Run",
+      "pos": [
+        -72.87874249922262,
+        -28.74706114488856
+      ],
+      "size": [
+        400,
+        364
+      ],
+      "flags": {},
+      "order": 30,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 79
+        },
+        {
+          "name": "florence2_model",
+          "type": "FL2MODEL",
+          "link": 11
+        }
+      ],
+      "outputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "links": []
+        },
+        {
+          "name": "mask",
+          "type": "MASK",
+          "links": []
+        },
+        {
+          "name": "caption",
+          "type": "STRING",
+          "links": [
+            13,
+            14,
+            40
+          ]
+        },
+        {
+          "name": "data",
+          "type": "JSON",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "Florence2Run",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.7"
+        }
+      },
+      "widgets_values": [
+        "",
+        "more_detailed_caption",
+        false,
+        true,
+        128,
+        3,
+        false,
+        "",
+        798238258809782,
+        "randomize"
+      ]
+    },
+    {
+      "id": 108,
+      "type": "DownloadAndLoadFlorence2Model",
+      "pos": [
+        -526.7237853630562,
+        -9.626896410111899
+      ],
+      "size": [
+        448.4486328124997,
+        249.99999999999983
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "lora",
+          "shape": 7,
+          "type": "PEFTLORA",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "florence2_model",
+          "type": "FL2MODEL",
+          "slot_index": 0,
+          "links": [
+            11
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "DownloadAndLoadFlorence2Model",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.7",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "microsoft/Florence-2-large",
+        "bf16",
+        "sdpa",
+        false
+      ]
+    },
+    {
+      "id": 110,
+      "type": "Text Find and Replace",
+      "pos": [
+        332.25694593233305,
+        -24.892351954149813
+      ],
+      "size": [
+        290,
+        142
+      ],
+      "flags": {},
+      "order": 35,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "text",
+          "type": "STRING",
+          "link": 13
+        }
+      ],
+      "outputs": [
+        {
+          "name": "result_text",
+          "type": "STRING",
+          "slot_index": 0,
+          "links": [
+            16,
+            130
+          ]
+        },
+        {
+          "name": "replacement_count_number",
+          "type": "NUMBER",
+          "links": []
+        },
+        {
+          "name": "replacement_count_float",
+          "type": "FLOAT",
+          "links": []
+        },
+        {
+          "name": "replacement_count_int",
+          "type": "INT",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "Text Find and Replace",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.7",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "The image is ",
+        "modern anime portrait, high quality anime illustration, fully redrawn, preserve original skin color, preserve original hair color, preserve original eye color, preserve fantasy skin color, preserve expression, crisp thin lineart, polished cel shading, vibrant color,"
+      ]
+    },
+    {
+      "id": 140,
+      "type": "Text Concatenate",
+      "pos": [
+        629.8135220516536,
+        -29.605482290168755
+      ],
+      "size": [
+        270,
+        142
+      ],
+      "flags": {},
+      "order": 37,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "text_a",
+          "shape": 7,
+          "type": "STRING",
+          "link": 130
+        },
+        {
+          "name": "text_b",
+          "shape": 7,
+          "type": "STRING",
+          "link": 131
+        },
+        {
+          "name": "text_c",
+          "shape": 7,
+          "type": "STRING",
+          "link": null
+        },
+        {
+          "name": "text_d",
+          "shape": 7,
+          "type": "STRING",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            67,
+            68
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "Text Concatenate",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.7"
+        }
+      },
+      "widgets_values": [
+        ", ",
+        "true"
+      ]
+    },
+    {
+      "id": 126,
+      "type": "ShowText|pysssss",
+      "pos": [
+        -70.94249453618876,
+        386.6735665880909
+      ],
+      "size": [
+        378.57617170050014,
+        264.7278230532106
+      ],
+      "flags": {},
+      "order": 36,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "text",
+          "type": "STRING",
+          "link": 40
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "shape": 6,
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ShowText|pysssss",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.7"
+        }
+      },
+      "widgets_values": [
+        "In the center of the image there is a woman with long black hair, wearing a yellow and red outfit with a black belt. She has a seductive expression on her face.The background is dark and there are two other people in the background, one wearing a white shirt and the other wearing a black outfit."
+      ]
+    },
+    {
+      "id": 128,
+      "type": "ShowText|pysssss",
+      "pos": [
+        624.874724591441,
+        153.01431984964782
+      ],
+      "size": [
+        280.2654732900137,
+        620.8542602681977
+      ],
+      "flags": {},
+      "order": 39,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "text",
+          "type": "STRING",
+          "link": 68
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "shape": 6,
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ShowText|pysssss",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.7"
+        }
+      },
+      "widgets_values": [
+        "modern anime portrait, high quality anime illustration, fully redrawn, preserve original skin color, preserve original hair color, preserve original eye color, preserve fantasy skin color, preserve expression, crisp thin lineart, polished cel shading, vibrant color, In the center of the image, there is a woman with long black hair, wearing a yellow and red outfit with a black belt. She has a seductive expression on her face. The background is dark and there are two other people in the background, one wearing a white shirt and the other wearing a black outfit. blush, sweat, expressive_face, fantasy_skin, colored_skin, ,1girl, long_hair, breasts, blush, looking_at_viewer, bangs, blue_eyes, multiple_girls, brown_hair, large_breasts, black_hair, eyebrows_visible_through_hair, thighhighs, photoshop_(medium), gloves, dress, 1boy, original, brown_eyes, bare_shoulders, jewelry, ponytail, sweat, sidelocks, earrings, black_gloves, belt, 2boys, fingerless_gloves, armor, shiny_skin, red_dress, game_cg,
+      ]
+    },
+    {
+      "id": 112,
+      "type": "Zoe-DepthMapPreprocessor",
+      "pos": [
+        908.5728952493669,
+        -124.4479174598997
+      ],
+      "size": [
+        270,
+        58
+      ],
+      "flags": {},
+      "order": 28,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 17
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            23,
+            43
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "Zoe-DepthMapPreprocessor",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.7"
+        }
+      },
+      "widgets_values": [
+        512
+      ]
+    },
+    {
+      "id": 114,
+      "type": "ControlNetLoader",
+      "pos": [
+        1189.1451528229522,
+        -124.71461950715957
+      ],
+      "size": [
+        270,
+        58
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CONTROL_NET",
+          "type": "CONTROL_NET",
+          "links": [
+            19,
+            20
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ControlNetLoader",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.7"
+        }
+      },
+      "widgets_values": [
+        "controlnet-union-sdxl.safetensors"
+      ]
+    },
+    {
+      "id": 105,
+      "type": "LoraLoader",
+      "pos": [
+        -838.8969536037674,
+        501.18816596651067
+      ],
+      "size": [
+        290,
+        126
+      ],
+      "flags": {},
+      "order": 20,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 5
+        },
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 6
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "slot_index": 0,
+          "links": []
+        },
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "slot_index": 1,
+          "links": [
+            8
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoraLoader",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.7",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "SDXL_Niji_V6_DLC_LoRa_V4.safetensors",
+        0.55,
+        0.55
+      ]
+    },
+    {
+      "id": 106,
+      "type": "CLIPSetLastLayer",
+      "pos": [
+        -656.717429609489,
+        328.4512897812469
+      ],
+      "size": [
+        220,
+        60
+      ],
+      "flags": {},
+      "order": 25,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 8
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "slot_index": 0,
+          "links": [
+            9,
+            10
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CLIPSetLastLayer",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.7",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        -2
+      ]
+    },
+    {
+      "id": 107,
+      "type": "CLIPTextEncode",
+      "pos": [
+        340.3799600115005,
+        168.50844442983242
+      ],
+      "size": [
+        280,
+        95
+      ],
+      "flags": {},
+      "order": 32,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 10
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "slot_index": 0,
+          "links": [
+            22
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.7",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "embedding:EasyNegativeXLv2, blurry, low quality, monochrome, grayscale, black and white, sepia, old anime, retro anime, thick messy lines, rough sketch, painterly, realistic skin, 3d shading, muddy shading, overblended face, deformed eyes, extra features, duplicate features"
+      ]
+    },
+    {
+      "id": 115,
+      "type": "ControlNetApplyAdvanced",
+      "pos": [
+        1457.2195228841836,
+        -181.8296916156427
+      ],
+      "size": [
+        270,
+        186
+      ],
+      "flags": {},
+      "order": 40,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 21
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 22
+        },
+        {
+          "name": "control_net",
+          "type": "CONTROL_NET",
+          "link": 19
+        },
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 23
+        },
+        {
+          "name": "vae",
+          "shape": 7,
+          "type": "VAE",
+          "link": 27
+        }
+      ],
+      "outputs": [
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "links": [
+            24
+          ]
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "links": [
+            25
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ControlNetApplyAdvanced",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.7"
+        }
+      },
+      "widgets_values": [
+        0,
+        0.1,
+        0.9
+      ]
+    },
+    {
+      "id": 116,
+      "type": "ControlNetApplyAdvanced",
+      "pos": [
+        1329.4569024642135,
+        87.29467753277062
+      ],
+      "size": [
+        270,
+        186
+      ],
+      "flags": {},
+      "order": 41,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 24
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 25
+        },
+        {
+          "name": "control_net",
+          "type": "CONTROL_NET",
+          "link": 20
+        },
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 26
+        },
+        {
+          "name": "vae",
+          "shape": 7,
+          "type": "VAE",
+          "link": 28
+        }
+      ],
+      "outputs": [
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "links": [
+            29
+          ]
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "links": [
+            30
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ControlNetApplyAdvanced",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.7"
+        }
+      },
+      "widgets_values": [
+        0.35,
+        0,
+        0.65
+      ]
+    },
+    {
+      "id": 113,
+      "type": "AnimeLineArtPreprocessor",
+      "pos": [
+        1045.5551799802797,
+        112.80850254064674
+      ],
+      "size": [
+        270,
+        58
+      ],
+      "flags": {},
+      "order": 29,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 18
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            26,
+            42
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "AnimeLineArtPreprocessor",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.7"
+        }
+      },
+      "widgets_values": [
+        512
+      ]
+    },
+    {
+      "id": 111,
+      "type": "CLIPTextEncode",
+      "pos": [
+        1615.8102152735821,
+        90.5841137521334
+      ],
+      "size": [
+        280,
+        95
+      ],
+      "flags": {},
+      "order": 38,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 9
+        },
+        {
+          "name": "text",
+          "type": "STRING",
+          "widget": {
+            "name": "text"
+          },
+          "link": 67
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "slot_index": 0,
+          "links": [
+            21
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode",
+        "ue_properties": {
+          "widget_ue_connectable": {
+            "text": true
+          },
+          "version": "7.7",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        ""
+      ]
+    },
+    {
+      "id": 117,
+      "type": "KSampler",
+      "pos": [
+        1905.4366095100313,
+        6.753730603656738
+      ],
+      "size": [
+        270,
+        262
+      ],
+      "flags": {},
+      "order": 42,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 104
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 29
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 30
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 31
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            32
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "KSampler",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.7"
+        }
+      },
+      "widgets_values": [
+        538555789943901,
+        "randomize",
+        35,
+        4.5,
+        "euler",
+        "normal",
+        0.75
+      ]
+    },
+    {
+      "id": 118,
+      "type": "VAEDecode",
+      "pos": [
+        2184.550148024484,
+        4.805702225424208
+      ],
+      "size": [
+        180,
+        50
+      ],
+      "flags": {},
+      "order": 43,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 32
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 33
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            138
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAEDecode",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.7",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 151,
+      "type": "FeatherMask",
+      "pos": [
+        2372.43703338708,
+        -29.392421059105462
+      ],
+      "size": [
+        270,
+        130
+      ],
+      "flags": {},
+      "order": 47,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "mask",
+          "type": "MASK",
+          "link": 145
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            178
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "FeatherMask",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.7"
+        }
+      },
+      "widgets_values": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": 150,
+      "type": "GrowMask",
+      "pos": [
+        2373.745540823862,
+        -145.98404163355457
+      ],
+      "size": [
+        270,
+        82
+      ],
+      "flags": {},
+      "order": 45,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "mask",
+          "type": "MASK",
+          "link": 144
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            145
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "GrowMask",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.7"
+        }
+      },
+      "widgets_values": [
+        0,
+        true
+      ]
+    },
+    {
+      "id": 149,
+      "type": "RMBG",
+      "pos": [
+        2326.1503034777393,
+        -478.68514364723967
+      ],
+      "size": [
+        340,
+        292
+      ],
+      "flags": {},
+      "order": 44,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 138
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            139
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            144
+          ]
+        },
+        {
+          "name": "MASK_IMAGE",
+          "type": "IMAGE",
+          "links": [
+            181
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "RMBG",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "output_not_broadcasting": {},
+          "version": "7.7"
+        },
+        "ue_convert": false
+      },
+      "widgets_values": [
+        "RMBG-2.0",
+        1,
+        1024,
+        2,
+        -2,
+        false,
+        true,
+        "Alpha",
+        "#222222"
+      ],
+      "color": "#222e40",
+      "bgcolor": "#364254"
+    },
+    {
+      "id": 137,
+      "type": "ImageResizeKJv2",
+      "pos": [
+        2720.113962099455,
+        -404.03581763429423
+      ],
+      "size": [
+        270,
+        336.00000000000006
+      ],
+      "flags": {},
+      "order": 48,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 139
+        },
+        {
+          "name": "mask",
+          "shape": 7,
+          "type": "MASK",
+          "link": 178
+        },
+        {
+          "name": "width",
+          "type": "INT",
+          "widget": {
+            "name": "width"
+          },
+          "link": 56
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "widget": {
+            "name": "height"
+          },
+          "link": 57
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            182,
+            183,
+            184
+          ]
+        },
+        {
+          "name": "width",
+          "type": "INT",
+          "links": [
+            60
+          ]
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "links": [
+            61
+          ]
+        },
+        {
+          "name": "mask",
+          "type": "MASK",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImageResizeKJv2",
+        "ue_properties": {
+          "widget_ue_connectable": {
+            "width": true,
+            "height": true
+          },
+          "input_ue_unconnectable": {},
+          "version": "7.7"
+        }
+      },
+      "widgets_values": [
+        573,
+        288,
+        "lanczos",
+        "stretch",
+        "0, 0, 0",
+        "center",
+        2,
+        "cpu"
+      ]
+    },
+    {
+      "id": 154,
+      "type": "PreviewImage",
+      "pos": [
+        2300.2635395530883,
+        -819.0735698225343
+      ],
+      "size": [
+        395.6337432391847,
+        295.59326505429317
+      ],
+      "flags": {},
+      "order": 46,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 181
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "PreviewImage",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.7"
+        }
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 122,
+      "type": "PreviewImage",
+      "pos": [
+        3464.161202929425,
+        -415.66023570446816
+      ],
+      "size": [
+        400,
+        300
+      ],
+      "flags": {},
+      "order": 49,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 182
+        }
+      ],
+      "outputs": [],
+      "title": "Preview Images",
+      "properties": {
+        "Node name for S&R": "PreviewImage",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.7",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 133,
+      "type": "Image Comparer (rgthree)",
+      "pos": [
+        3881.405788120245,
+        -534.4458843164579
+      ],
+      "size": [
+        652.6739843749996,
+        503.9199999999996
+      ],
+      "flags": {},
+      "order": 50,
+      "mode": 0,
+      "inputs": [
+        {
+          "dir": 3,
+          "name": "image_a",
+          "type": "IMAGE",
+          "link": 183
+        },
+        {
+          "dir": 3,
+          "name": "image_b",
+          "type": "IMAGE",
+          "link": 208
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "comparer_mode": "Slide",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.7"
+        }
+      },
+      "widgets_values": [
+        [
+          {
+            "name": "A",
+            "selected": true,
+            "url": "/api/view?filename=rgthree.compare._temp_gcqaz_01177_.png&type=temp&subfolder=&rand=0.9933046491293082"
+          },
+          {
+            "name": "B",
+            "selected": true,
+            "url": "/api/view?filename=rgthree.compare._temp_gcqaz_01178_.png&type=temp&subfolder=&rand=0.7218007165028937"
+          }
+        ]
+      ]
+    },
+    {
+      "id": 143,
+      "type": "LoadImage",
+      "pos": [
+        -1569.3407574961093,
+        100.88304359639689
+      ],
+      "size": [
+        282.798828125,
+        314
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            102
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadImage",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.7"
+        }
+      },
+      "widgets_values": [
+        "abpart_00001_.png",
+        "image"
+      ]
+    },
+    {
+      "id": 129,
+      "type": "PreviewImage",
+      "pos": [
+        925.1731639238678,
+        207.04954162336983
+      ],
+      "size": [
+        386.0744165000001,
+        406.52773550000006
+      ],
+      "flags": {},
+      "order": 34,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 42
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "PreviewImage",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.7"
+        }
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 130,
+      "type": "PreviewImage",
+      "pos": [
+        759.7782015481072,
+        -568.9278597878055
+      ],
+      "size": [
+        406.55192850000003,
+        406.89836949999994
+      ],
+      "flags": {},
+      "order": 33,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 43
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "PreviewImage",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.7"
+        }
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 156,
+      "type": "Note",
+      "pos": [
+        -2072.6782276771382,
+        -702.3848249178837
+      ],
+      "size": [
+        650.0768443901754,
+        753.6095579917151
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.7",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "RPG Maker Character Portrait Workflow Summary\n\nPurpose:\nThis workflow is tuned specifically for RPG Maker style character portraits. It redraws small source character images into cleaner modern anime portrait art while keeping the original character identity, colors, and simple pose. It is optimized more for portrait / character-sheet style outputs than for full complex scenes.\n\nMain models / systems used:\n- Main SDXL anime checkpoint\n- Anime style LoRA\n- microsoft/Florence-2-large\n- CLIP-ViT-H-14-laion2B-s32B-b79K\n- ip-adapter-plus_sdxl_vit-h\n- controlnet-union-sdxl\n- RMBG-2.0\n\nRecommended support preprocessors:\n1. Zoe Depth Map\n2. Anime Lineart\n3. OpenPose (optional / available for structure help)\n\nWhat each part is for:\n- Main checkpoint = final portrait redraw model\n- LoRA = pushes the result toward the target anime style\n- Florence2 = automatic image description / prompt help\n- JoyTag = automatic anime-style tag extraction\n- IPAdapter = reference-style guidance from the sample image\n- Zoe Depth = preserves overall body / portrait shape\n- Anime Lineart = preserves silhouette and line structure\n- OpenPose = available for pose guidance if needed\n- RMBG-2.0 = optional background removal for transparent portrait output\n\nWorkflow focus:\n- Best for RPG Maker character portraits and simple standing character images\n- Better for single characters than complex scenes\n- Can output with or without background removal\n- Built to preserve original colors, especially skin, hair, eyes, and fantasy skin tones\n\nBasic flow:\nBatch / input image -> Florence2 + JoyTag prompt support -> IPAdapter reference guidance -> ControlNet guided portrait redraw -> optional RMBG background removal -> resize back to output dimensions -> save image\n\nImportant notes:\n- Use a square IPAdapter reference image when possible\n- Background removal is optional and intended for clean portrait cutouts\n- This workflow is portrait-focused, not tuned for complex multi-character scenes\n\nMain models used in this workflow:\n- Main checkpoint: anitoonPonyXL_v50.safetensors\n- LoRA: SDXL_Niji_V6_DLC_LoRA_v4.safetensors\n- Florence model: microsoft/Florence-2-large\n- CLIP Vision model required for IPAdapter: CLIP-ViT-H-14-laion2B-s32B-b79K\n- IPAdapter model: ip-adapter-plus_sdxl_vit-h\n- ControlNet model: controlnet-union-sdxl.safetensors\n- Background removal model: RMBG-2.0\n\nCustom nodes / extensions used:\n- Florence2 nodes\n- CXH_JoyTag / Comfyui Joytag\n- ComfyUI_IPAdapter_plus\n- ComfyUI-ControlNet-Aux\n- WAS Node Suite\n- KJNodes\n- ComfyUI-Image-Saver\n- rgthree-comfy"
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 155,
+      "type": "BatchImageLoader",
+      "pos": [
+        -1396.272847988038,
+        -542.0229985802648
+      ],
+      "size": [
+        516.9090421047351,
+        309.1660549746466
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "links": [
+            205,
+            206,
+            207,
+            208
+          ]
+        },
+        {
+          "name": "filename",
+          "type": "STRING",
+          "links": [
+            209
+          ]
+        },
+        {
+          "name": "filename_list",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "BatchImageLoader",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.7"
+        }
+      },
+      "widgets_values": [
+        "C:\\Users\\shaun\\Desktop\\images",
+        "Castle_02.png",
+        "Batch",
+        2718,
+        "increment"
+      ]
+    },
+    {
+      "id": 157,
+      "type": "Note",
+      "pos": [
+        -1389.0814236927547,
+        -702.8726970239604
+      ],
+      "size": [
+        477.6459339029393,
+        107.1133861259915
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.7",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "Select Source Image folder. Setting Index to 0 starts at the first image in the folder. Set to increment so it will run one image at a time. Set Batch Count to the number of Images in the folder you want to run and hit run. "
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 159,
+      "type": "Note",
+      "pos": [
+        -1977.126280154204,
+        220.20068300009638
+      ],
+      "size": [
+        382.54669153751206,
+        88
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.7",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "Add the Animations style template you would like to have the Model attempt to use. https://gumgum10.github.io/gumgum.github.io/"
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 158,
+      "type": "Note",
+      "pos": [
+        -706.8097949793201,
+        -402.20652402857485
+      ],
+      "size": [
+        285.0324297562088,
+        88
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.7",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "Upscale Control for upscaling small images for better results. 3x or 4x for small images. "
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 160,
+      "type": "Note",
+      "pos": [
+        -72.9541502712522,
+        688.0069432473363
+      ],
+      "size": [
+        380.38034824582974,
+        192.3833801933556
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.7",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "Florence2 Output for Florance Confirmation. (Automated Field)"
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 161,
+      "type": "Note",
+      "pos": [
+        629.6067709303279,
+        814.5840348357199
+      ],
+      "size": [
+        272.38338019335515,
+        156.38439084253082
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.7",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "Concatenated Positive Text Prompt from CXH-JoyTag (Anime Tags) and Florence2 (Automated Image description) Automated field "
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 162,
+      "type": "Note",
+      "pos": [
+        1344.9415270628458,
+        317.5657302501397
+      ],
+      "size": [
+        252.64199893645173,
+        108.77282428176272
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.7",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "\nControlNet= Anime Line Art\n"
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 163,
+      "type": "Note",
+      "pos": [
+        1458.744783720292,
+        -337.383624390672
+      ],
+      "size": [
+        260.77080298341207,
+        99.48276251380781
+      ],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.7",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "ControlNet= Zoe Depth Map\n\n\n"
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 164,
+      "type": "Note",
+      "pos": [
+        1191.1910048031934,
+        -261.56718413377735
+      ],
+      "size": [
+        235.22313312153642,
+        88
+      ],
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.7",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "Model for ControlNet for Zoe and Line Art ControlNet"
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 165,
+      "type": "Note",
+      "pos": [
+        1879.8168333528417,
+        314.5464601755542
+      ],
+      "size": [
+        318.83368903312953,
+        161.0294217265082
+      ],
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.7",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "Denoise controls creativity of the image and further from input image. Set higher for more of a change."
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 166,
+      "type": "Note",
+      "pos": [
+        3041.4223887130775,
+        136.1945332759758
+      ],
+      "size": [
+        404.358444373619,
+        164.69641361331446
+      ],
+      "flags": {},
+      "order": 16,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.7",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "Saves the file in the destination folder you select using the original files name (Do not save in folder you are getting source images from)"
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 167,
+      "type": "Note",
+      "pos": [
+        2090.0127657136472,
+        -434.74557833758496
+      ],
+      "size": [
+        210,
+        88
+      ],
+      "flags": {},
+      "order": 17,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.7",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "Background Removal Settings"
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 168,
+      "type": "Note",
+      "pos": [
+        -1479.2561866021197,
+        676.0650482272999
+      ],
+      "size": [
+        844.8834366435688,
+        118.06288604971724
+      ],
+      "flags": {},
+      "order": 18,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.7",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "Models "
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 169,
+      "type": "Note",
+      "pos": [
+        336.8440533227085,
+        309.1610262482525
+      ],
+      "size": [
+        280.51218424031595,
+        115.74037060772866
+      ],
+      "flags": {},
+      "order": 19,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.7",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "Negative Text Prompt (Manual Entry)"
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    }
+  ],
+  "links": [
+    [
+      3,
+      102,
+      0,
+      103,
+      0,
+      "IMAGE"
+    ],
+    [
+      4,
+      104,
+      2,
+      103,
+      1,
+      "VAE"
+    ],
+    [
+      5,
+      104,
+      0,
+      105,
+      0,
+      "MODEL"
+    ],
+    [
+      6,
+      104,
+      1,
+      105,
+      1,
+      "CLIP"
+    ],
+    [
+      8,
+      105,
+      1,
+      106,
+      0,
+      "CLIP"
+    ],
+    [
+      9,
+      106,
+      0,
+      111,
+      0,
+      "CLIP"
+    ],
+    [
+      10,
+      106,
+      0,
+      107,
+      0,
+      "CLIP"
+    ],
+    [
+      11,
+      108,
+      0,
+      109,
+      1,
+      "FL2MODEL"
+    ],
+    [
+      13,
+      109,
+      2,
+      110,
+      0,
+      "STRING"
+    ],
+    [
+      14,
+      109,
+      2,
+      123,
+      0,
+      "STRING"
+    ],
+    [
+      16,
+      110,
+      0,
+      124,
+      0,
+      "STRING"
+    ],
+    [
+      17,
+      102,
+      0,
+      112,
+      0,
+      "IMAGE"
+    ],
+    [
+      18,
+      102,
+      0,
+      113,
+      0,
+      "IMAGE"
+    ],
+    [
+      19,
+      114,
+      0,
+      115,
+      2,
+      "CONTROL_NET"
+    ],
+    [
+      20,
+      114,
+      0,
+      116,
+      2,
+      "CONTROL_NET"
+    ],
+    [
+      21,
+      111,
+      0,
+      115,
+      0,
+      "CONDITIONING"
+    ],
+    [
+      22,
+      107,
+      0,
+      115,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      23,
+      112,
+      0,
+      115,
+      3,
+      "IMAGE"
+    ],
+    [
+      24,
+      115,
+      0,
+      116,
+      0,
+      "CONDITIONING"
+    ],
+    [
+      25,
+      115,
+      1,
+      116,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      26,
+      113,
+      0,
+      116,
+      3,
+      "IMAGE"
+    ],
+    [
+      27,
+      104,
+      2,
+      115,
+      4,
+      "VAE"
+    ],
+    [
+      28,
+      104,
+      2,
+      116,
+      4,
+      "VAE"
+    ],
+    [
+      29,
+      116,
+      0,
+      117,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      30,
+      116,
+      1,
+      117,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      31,
+      103,
+      0,
+      117,
+      3,
+      "LATENT"
+    ],
+    [
+      32,
+      117,
+      0,
+      118,
+      0,
+      "LATENT"
+    ],
+    [
+      33,
+      104,
+      2,
+      118,
+      1,
+      "VAE"
+    ],
+    [
+      40,
+      109,
+      2,
+      126,
+      0,
+      "STRING"
+    ],
+    [
+      42,
+      113,
+      0,
+      129,
+      0,
+      "IMAGE"
+    ],
+    [
+      43,
+      112,
+      0,
+      130,
+      0,
+      "IMAGE"
+    ],
+    [
+      56,
+      135,
+      0,
+      137,
+      2,
+      "INT"
+    ],
+    [
+      57,
+      135,
+      1,
+      137,
+      3,
+      "INT"
+    ],
+    [
+      60,
+      137,
+      1,
+      138,
+      2,
+      "INT"
+    ],
+    [
+      61,
+      137,
+      2,
+      138,
+      3,
+      "INT"
+    ],
+    [
+      67,
+      140,
+      0,
+      111,
+      1,
+      "STRING"
+    ],
+    [
+      68,
+      140,
+      0,
+      128,
+      0,
+      "STRING"
+    ],
+    [
+      79,
+      102,
+      0,
+      109,
+      0,
+      "IMAGE"
+    ],
+    [
+      88,
+      102,
+      0,
+      139,
+      0,
+      "IMAGE"
+    ],
+    [
+      102,
+      143,
+      0,
+      142,
+      2,
+      "IMAGE"
+    ],
+    [
+      104,
+      142,
+      0,
+      117,
+      0,
+      "MODEL"
+    ],
+    [
+      120,
+      146,
+      0,
+      148,
+      1,
+      "IPADAPTER"
+    ],
+    [
+      121,
+      148,
+      1,
+      142,
+      1,
+      "IPADAPTER"
+    ],
+    [
+      122,
+      104,
+      0,
+      148,
+      0,
+      "MODEL"
+    ],
+    [
+      123,
+      148,
+      0,
+      142,
+      0,
+      "MODEL"
+    ],
+    [
+      130,
+      110,
+      0,
+      140,
+      0,
+      "STRING"
+    ],
+    [
+      131,
+      139,
+      0,
+      140,
+      1,
+      "STRING"
+    ],
+    [
+      138,
+      118,
+      0,
+      149,
+      0,
+      "IMAGE"
+    ],
+    [
+      139,
+      149,
+      0,
+      137,
+      0,
+      "IMAGE"
+    ],
+    [
+      144,
+      149,
+      1,
+      150,
+      0,
+      "MASK"
+    ],
+    [
+      145,
+      150,
+      0,
+      151,
+      0,
+      "MASK"
+    ],
+    [
+      178,
+      151,
+      0,
+      137,
+      1,
+      "MASK"
+    ],
+    [
+      181,
+      149,
+      2,
+      154,
+      0,
+      "IMAGE"
+    ],
+    [
+      182,
+      137,
+      0,
+      122,
+      0,
+      "IMAGE"
+    ],
+    [
+      183,
+      137,
+      0,
+      133,
+      0,
+      "IMAGE"
+    ],
+    [
+      184,
+      137,
+      0,
+      138,
+      0,
+      "IMAGE"
+    ],
+    [
+      205,
+      155,
+      0,
+      131,
+      0,
+      "IMAGE"
+    ],
+    [
+      206,
+      155,
+      0,
+      102,
+      0,
+      "IMAGE"
+    ],
+    [
+      207,
+      155,
+      0,
+      135,
+      0,
+      "IMAGE"
+    ],
+    [
+      208,
+      155,
+      0,
+      133,
+      1,
+      "IMAGE"
+    ],
+    [
+      209,
+      155,
+      1,
+      138,
+      1,
+      "STRING"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.43056764313426166,
+      "offset": [
+        599.9350168952675,
+        1203.669609967798
+      ]
+    },
+    "frontendVersion": "1.39.19",
+    "workflowRendererVersion": "LG",
+    "ue_links": [],
+    "links_added_by_ue": []
+  },
+  "version": 0.4
+}
